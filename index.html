@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sharan AI Studio</title>
+  <style>
+    body {
+      background: #0f172a;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+      padding: 50px;
+    }
+    textarea {
+      width: 80%;
+      height: 120px;
+      padding: 10px;
+      border-radius: 10px;
+    }
+    button {
+      padding: 12px 20px;
+      margin-top: 20px;
+      background: #22c55e;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+    }
+    video {
+      margin-top: 30px;
+      width: 80%;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎬 Sharan AI Studio</h1>
+
+  <textarea id="text" placeholder="Enter your video script..."></textarea><br>
+
+  <button onclick="generate()">Generate Video</button>
+
+  <p id="status"></p>
+
+  <video id="video" controls></video>
+
+  <script>
+    async function generate() {
+      const text = document.getElementById("text").value;
+      document.getElementById("status").innerText = "Generating...";
+
+      const res = await fetch("https://YOUR-BACKEND-URL/generate", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ text })
+      });
+
+      const data = await res.json();
+
+      document.getElementById("status").innerText = "Done!";
+      document.getElementById("video").src = data.video_url;
+    }
+  </script>
+
+</body>
+</html>
